@@ -472,6 +472,12 @@
             "default": [],
             "items": {}
         },
+        "envFrom": {
+            "type": "array",
+            "description": "Additional environment variable sources to pass to containers",
+            "default": [],
+            "items": {}
+        },
         "serviceAccount": {
             "type": "object",
             "properties": {

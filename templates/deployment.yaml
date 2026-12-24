@@ -51,6 +51,10 @@ spec:
             {{- if gt (len .Values.env) 0 }}
               {{- toYaml .Values.env | nindent 12 }}
             {{- end }}
+          {{- if gt (len .Values.envFrom) 0 }}
+          envFrom:
+            {{- toYaml .Values.envFrom | nindent 12 }}
+          {{- end }}
           {{- if .Values.startupProbe.enabled }}
           startupProbe:
             {{- toYaml (omit .Values.startupProbe "enabled") | nindent 12 }}

@@ -143,6 +143,7 @@
 | `config.BACKREST_CONFIG`             | Backrest config path                                                   | `{{ .Values.persistence.mountPath }}/config.json` |
 | `config.XDG_CACHE_HOME`              | Backrest cache path                                                    | `{{ .Values.cache.mountPath }}`                   |
 | `env`                                | Additional environment variables to pass to containers                 | `[]`                                              |
+| `envFrom`                            | Additional environment variable sources to pass to containers          | `[]`                                              |
 
 ### ServiceAccount
 

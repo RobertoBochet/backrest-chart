@@ -237,6 +237,11 @@ env: []
 # - name: VARIABLE
 #   value: my-value
 
+## @param envFrom Additional environment variable sources to pass to containers
+envFrom: []
+# - secretRef:
+#     name: my-secret
+
 ## @section ServiceAccount
 ## @param serviceAccount.create Enable the creation of a ServiceAccount
 ## @param serviceAccount.name Name of the created ServiceAccount, defaults to release name. Can also link to an externally provided ServiceAccount that should be used.
