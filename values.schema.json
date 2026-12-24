@@ -283,6 +283,21 @@
                     "description": "Enable startupProbe",
                     "default": true
                 },
+                "httpGet": {
+                    "type": "object",
+                    "properties": {
+                        "path": {
+                            "type": "string",
+                            "description": "Path for startupProbe, use / on backrest < v1.15.0",
+                            "default": "/healthz"
+                        },
+                        "port": {
+                            "type": "string",
+                            "description": "Port for startupProbe",
+                            "default": "http"
+                        }
+                    }
+                },
                 "initialDelaySeconds": {
                     "type": "number",
                     "description": "Initial delay seconds for startupProbe",
@@ -318,6 +333,21 @@
                     "description": "Enable livenessProbe",
                     "default": true
                 },
+                "httpGet": {
+                    "type": "object",
+                    "properties": {
+                        "path": {
+                            "type": "string",
+                            "description": "Path for livenessProbe, use / on backrest < v1.15.0",
+                            "default": "/healthz"
+                        },
+                        "port": {
+                            "type": "string",
+                            "description": "Port for livenessProbe",
+                            "default": "http"
+                        }
+                    }
+                },
                 "initialDelaySeconds": {
                     "type": "number",
                     "description": "Initial delay seconds for livenessProbe",
@@ -351,7 +381,22 @@
                 "enabled": {
                     "type": "boolean",
                     "description": "Enable readinessProbe",
-                    "default": true
+                    "default": false
+                },
+                "httpGet": {
+                    "type": "object",
+                    "properties": {
+                        "path": {
+                            "type": "string",
+                            "description": "Path for readinessProbe, use / on backrest < v1.15.0",
+                            "default": "/readyz"
+                        },
+                        "port": {
+                            "type": "string",
+                            "description": "Port for readinessProbe",
+                            "default": "http"
+                        }
+                    }
                 },
                 "initialDelaySeconds": {
                     "type": "number",
@@ -366,7 +411,7 @@
                 "timeoutSeconds": {
                     "type": "number",
                     "description": "Timeout seconds for readinessProbe",
-                    "default": 1
+                    "default": 3
                 },
                 "failureThreshold": {
                     "type": "number",

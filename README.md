@@ -111,21 +111,27 @@
 | `resources`                          | Kubernetes resources                                                   | `{}`                                              |
 | `podAnnotations`                     | Annotations                                                            | `{}`                                              |
 | `startupProbe.enabled`               | Enable startupProbe                                                    | `true`                                            |
+| `startupProbe.httpGet.path`          | Path for startupProbe, use / on backrest < v1.15.0                     | `/healthz`                                        |
+| `startupProbe.httpGet.port`          | Port for startupProbe                                                  | `http`                                            |
 | `startupProbe.initialDelaySeconds`   | Initial delay seconds for startupProbe                                 | `10`                                              |
 | `startupProbe.periodSeconds`         | Period seconds for startupProbe                                        | `10`                                              |
 | `startupProbe.timeoutSeconds`        | Timeout seconds for startupProbe                                       | `1`                                               |
 | `startupProbe.failureThreshold`      | Failure threshold for startupProbe                                     | `3`                                               |
 | `startupProbe.successThreshold`      | Success threshold for startupProbe                                     | `1`                                               |
 | `livenessProbe.enabled`              | Enable livenessProbe                                                   | `true`                                            |
+| `livenessProbe.httpGet.path`         | Path for livenessProbe, use / on backrest < v1.15.0                    | `/healthz`                                        |
+| `livenessProbe.httpGet.port`         | Port for livenessProbe                                                 | `http`                                            |
 | `livenessProbe.initialDelaySeconds`  | Initial delay seconds for livenessProbe                                | `10`                                              |
 | `livenessProbe.periodSeconds`        | Period seconds for livenessProbe                                       | `10`                                              |
 | `livenessProbe.timeoutSeconds`       | Timeout seconds for livenessProbe                                      | `1`                                               |
 | `livenessProbe.failureThreshold`     | Failure threshold for livenessProbe                                    | `3`                                               |
 | `livenessProbe.successThreshold`     | Success threshold for livenessProbe                                    | `1`                                               |
-| `readinessProbe.enabled`             | Enable readinessProbe                                                  | `true`                                            |
+| `readinessProbe.enabled`             | Enable readinessProbe                                                  | `false`                                           |
+| `readinessProbe.httpGet.path`        | Path for readinessProbe, use / on backrest < v1.15.0                   | `/readyz`                                         |
+| `readinessProbe.httpGet.port`        | Port for readinessProbe                                                | `http`                                            |
 | `readinessProbe.initialDelaySeconds` | Initial delay seconds for readinessProbe                               | `10`                                              |
 | `readinessProbe.periodSeconds`       | Period seconds for readinessProbe                                      | `10`                                              |
-| `readinessProbe.timeoutSeconds`      | Timeout seconds for readinessProbe                                     | `1`                                               |
+| `readinessProbe.timeoutSeconds`      | Timeout seconds for readinessProbe                                     | `3`                                               |
 | `readinessProbe.failureThreshold`    | Failure threshold for readinessProbe                                   | `3`                                               |
 | `readinessProbe.successThreshold`    | Success threshold for readinessProbe                                   | `1`                                               |
 | `nodeSelector`                       | NodeSelector for the deployment                                        | `{}`                                              |

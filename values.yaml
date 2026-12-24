@@ -155,6 +155,8 @@ resources: {}
 podAnnotations: {}
 
 ## @param startupProbe.enabled Enable startupProbe
+## @param startupProbe.httpGet.path Path for startupProbe, use / on backrest < v1.15.0
+## @param startupProbe.httpGet.port Port for startupProbe
 ## @param startupProbe.initialDelaySeconds Initial delay seconds for startupProbe
 ## @param startupProbe.periodSeconds Period seconds for startupProbe
 ## @param startupProbe.timeoutSeconds Timeout seconds for startupProbe
@@ -162,6 +164,9 @@ podAnnotations: {}
 ## @param startupProbe.successThreshold Success threshold for startupProbe
 startupProbe:
   enabled: true
+  httpGet:
+    path: /healthz
+    port: http
   initialDelaySeconds: 10
   periodSeconds: 10
   timeoutSeconds: 1
@@ -169,6 +174,8 @@ startupProbe:
   successThreshold: 1
 
 ## @param livenessProbe.enabled Enable livenessProbe
+## @param livenessProbe.httpGet.path Path for livenessProbe, use / on backrest < v1.15.0
+## @param livenessProbe.httpGet.port Port for livenessProbe
 ## @param livenessProbe.initialDelaySeconds Initial delay seconds for livenessProbe
 ## @param livenessProbe.periodSeconds Period seconds for livenessProbe
 ## @param livenessProbe.timeoutSeconds Timeout seconds for livenessProbe
@@ -176,6 +183,9 @@ startupProbe:
 ## @param livenessProbe.successThreshold Success threshold for livenessProbe
 livenessProbe:
   enabled: true
+  httpGet:
+    path: /healthz
+    port: http
   initialDelaySeconds: 10
   periodSeconds: 10
   timeoutSeconds: 1
@@ -183,16 +193,21 @@ livenessProbe:
   successThreshold: 1
 
 ## @param readinessProbe.enabled Enable readinessProbe
+## @param readinessProbe.httpGet.path Path for readinessProbe, use / on backrest < v1.15.0
+## @param readinessProbe.httpGet.port Port for readinessProbe
 ## @param readinessProbe.initialDelaySeconds Initial delay seconds for readinessProbe
 ## @param readinessProbe.periodSeconds Period seconds for readinessProbe
 ## @param readinessProbe.timeoutSeconds Timeout seconds for readinessProbe
 ## @param readinessProbe.failureThreshold Failure threshold for readinessProbe
 ## @param readinessProbe.successThreshold Success threshold for readinessProbe
 readinessProbe:
-  enabled: true
+  enabled: false
+  httpGet:
+    path: /readyz
+    port: http
   initialDelaySeconds: 10
   periodSeconds: 10
-  timeoutSeconds: 1
+  timeoutSeconds: 3
   failureThreshold: 3
   successThreshold: 1
 
