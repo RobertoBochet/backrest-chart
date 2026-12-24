@@ -54,10 +54,13 @@
 
 ### Security
 
-| Name                       | Description          | Value |
-| -------------------------- | -------------------- | ----- |
-| `podSecurityContext`       | Pod security context | `{}`  |
-| `containerSecurityContext` | Security context     | `{}`  |
+| Name                                                | Description                                   | Value                                        |
+| --------------------------------------------------- | --------------------------------------------- | -------------------------------------------- |
+| `podSecurityContext.seccompProfile.type`            | Seccomp profile type                          | `RuntimeDefault`                             |
+| `containerSecurityContext.readOnlyRootFilesystem`   | Mount the container root filesystem read-only | `true`                                       |
+| `containerSecurityContext.allowPrivilegeEscalation` | Prevent privilege escalation                  | `false`                                      |
+| `containerSecurityContext.capabilities.drop`        | Capabilities dropped from the container       | `["ALL"]`                                    |
+| `containerSecurityContext.capabilities.add`         | Capabilities added to the container           | `["DAC_OVERRIDE","CHOWN","FOWNER","FSETID"]` |
 
 ### Service
 

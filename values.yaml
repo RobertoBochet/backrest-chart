@@ -38,23 +38,29 @@ image:
   tag: ""
 
 ## @section Security
-## @param podSecurityContext Pod security context
-podSecurityContext: {}
-# fsGroup: 2000
+## @param podSecurityContext.seccompProfile.type Seccomp profile type
+podSecurityContext:
+  seccompProfile:
+    type: RuntimeDefault
 
-## @param containerSecurityContext Security context
-containerSecurityContext: {}
-#   allowPrivilegeEscalation: false
-#   capabilities:
-#     drop:
-#       - ALL
-#     add:
-#       - SYS_CHROOT
-#   privileged: false
-#   readOnlyRootFilesystem: true
-#   runAsGroup: 1000
-#   runAsNonRoot: true
-#   runAsUser: 1000
+## @param containerSecurityContext.readOnlyRootFilesystem Mount the container root filesystem read-only
+## @param containerSecurityContext.allowPrivilegeEscalation Prevent privilege escalation
+## @param containerSecurityContext.capabilities.drop Capabilities dropped from the container
+## @param containerSecurityContext.capabilities.add Capabilities added to the container
+containerSecurityContext:
+  readOnlyRootFilesystem: true
+  allowPrivilegeEscalation: false
+  # The image runs as root and has no alternative user (https://github.com/garethgeorge/backrest/issues/476).
+  # DAC_OVERRIDE reads and writes files regardless of ownership; CHOWN, FOWNER and FSETID preserve ownership and
+  # permissions when restoring files.
+  capabilities:
+    drop:
+      - ALL
+    add:
+      - DAC_OVERRIDE
+      - CHOWN
+      - FOWNER
+      - FSETID
 
 ## @section Service
 ## @param service.type Kubernetes service type for http traffic

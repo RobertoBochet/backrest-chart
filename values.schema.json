@@ -75,13 +75,61 @@
         },
         "podSecurityContext": {
             "type": "object",
-            "description": "Pod security context",
-            "default": {}
+            "properties": {
+                "seccompProfile": {
+                    "type": "object",
+                    "properties": {
+                        "type": {
+                            "type": "string",
+                            "description": "Seccomp profile type",
+                            "default": "RuntimeDefault"
+                        }
+                    }
+                }
+            }
         },
         "containerSecurityContext": {
             "type": "object",
-            "description": "Security context",
-            "default": {}
+            "properties": {
+                "readOnlyRootFilesystem": {
+                    "type": "boolean",
+                    "description": "Mount the container root filesystem read-only",
+                    "default": true
+                },
+                "allowPrivilegeEscalation": {
+                    "type": "boolean",
+                    "description": "Prevent privilege escalation",
+                    "default": false
+                },
+                "capabilities": {
+                    "type": "object",
+                    "properties": {
+                        "drop": {
+                            "type": "array",
+                            "description": "Capabilities dropped from the container",
+                            "default": [
+                                "ALL"
+                            ],
+                            "items": {
+                                "type": "string"
+                            }
+                        },
+                        "add": {
+                            "type": "array",
+                            "description": "Capabilities added to the container",
+                            "default": [
+                                "DAC_OVERRIDE",
+                                "CHOWN",
+                                "FOWNER",
+                                "FSETID"
+                            ],
+                            "items": {
+                                "type": "string"
+                            }
+                        }
+                    }
+                }
+            }
         },
         "service": {
             "type": "object",
