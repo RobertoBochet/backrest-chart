@@ -275,6 +275,11 @@
             "description": "Annotations",
             "default": {}
         },
+        "podLabels": {
+            "type": "object",
+            "description": "Labels for the pod",
+            "default": {}
+        },
         "startupProbe": {
             "type": "object",
             "properties": {

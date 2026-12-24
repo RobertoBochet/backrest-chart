@@ -110,6 +110,7 @@
 | ------------------------------------ | ---------------------------------------------------------------------- | ------------------------------------------------- |
 | `resources`                          | Kubernetes resources                                                   | `{}`                                              |
 | `podAnnotations`                     | Annotations                                                            | `{}`                                              |
+| `podLabels`                          | Labels for the pod                                                     | `{}`                                              |
 | `startupProbe.enabled`               | Enable startupProbe                                                    | `true`                                            |
 | `startupProbe.httpGet.path`          | Path for startupProbe, use / on backrest < v1.15.0                     | `/healthz`                                        |
 | `startupProbe.httpGet.port`          | Port for startupProbe                                                  | `http`                                            |

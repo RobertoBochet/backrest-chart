@@ -154,6 +154,9 @@ resources: {}
 ## @param podAnnotations Annotations
 podAnnotations: {}
 
+## @param podLabels Labels for the pod
+podLabels: {}
+
 ## @param startupProbe.enabled Enable startupProbe
 ## @param startupProbe.httpGet.path Path for startupProbe, use / on backrest < v1.15.0
 ## @param startupProbe.httpGet.port Port for startupProbe

@@ -23,7 +23,7 @@ spec:
         {{- toYaml . | nindent 8 }}
       {{- end }}
       labels:
-        {{- include "backrest.labels" . | nindent 8 }}
+        {{- toYaml (merge (include "backrest.labels" . | fromYaml) .Values.podLabels) | nindent 8 }}
     spec:
       {{- include "backrest.images.pullSecrets" . | nindent 6 }}
       serviceAccountName: {{ include "backrest.serviceAccountName" . }}
