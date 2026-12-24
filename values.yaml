@@ -137,6 +137,41 @@ httpRoute:
     timeouts: {}
   filters: []
 
+## @section Network Policy
+## @param networkPolicy.enabled Enable NetworkPolicy
+## @param networkPolicy.labels Labels for the NetworkPolicy
+## @param networkPolicy.annotations Annotations for the NetworkPolicy
+## @param networkPolicy.ingress.enabled Enable ingress rules
+## @skip networkPolicy.ingress.rules
+## @extra networkPolicy.ingress.rules Ingress rules in NetworkPolicyIngressRule format (defaults to allowing TCP port http from any source)
+## @param networkPolicy.egress.enabled Enable egress rules
+## @param networkPolicy.egress.dns.enabled Allow egress to the DNS ports
+## @param networkPolicy.egress.dns.to Destinations allowed for DNS egress, empty allows any destination
+## @skip networkPolicy.egress.dns.ports
+## @extra networkPolicy.egress.dns.ports DNS ports to allow for egress (defaults to UDP/TCP 53)
+## @param networkPolicy.egress.rules Additional egress rules in NetworkPolicyEgressRule format
+networkPolicy:
+  enabled: false
+  labels: {}
+  annotations: {}
+  ingress:
+    enabled: true
+    rules:
+      - ports:
+          - port: http
+            protocol: TCP
+  egress:
+    enabled: false
+    dns:
+      enabled: true
+      to: []
+      ports:
+        - protocol: UDP
+          port: 53
+        - protocol: TCP
+          port: 53
+    rules: []
+
 ## @section deployment
 ## @param resources Kubernetes resources
 resources: {}

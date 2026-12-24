@@ -265,6 +265,68 @@
                 }
             }
         },
+        "networkPolicy": {
+            "type": "object",
+            "properties": {
+                "enabled": {
+                    "type": "boolean",
+                    "description": "Enable NetworkPolicy",
+                    "default": false
+                },
+                "labels": {
+                    "type": "object",
+                    "description": "Labels for the NetworkPolicy",
+                    "default": {}
+                },
+                "annotations": {
+                    "type": "object",
+                    "description": "Annotations for the NetworkPolicy",
+                    "default": {}
+                },
+                "ingress": {
+                    "type": "object",
+                    "properties": {
+                        "enabled": {
+                            "type": "boolean",
+                            "description": "Enable ingress rules",
+                            "default": true
+                        }
+                    }
+                },
+                "egress": {
+                    "type": "object",
+                    "properties": {
+                        "enabled": {
+                            "type": "boolean",
+                            "description": "Enable egress rules",
+                            "default": false
+                        },
+                        "dns": {
+                            "type": "object",
+                            "properties": {
+                                "enabled": {
+                                    "type": "boolean",
+                                    "description": "Allow egress to the DNS ports",
+                                    "default": true
+                                },
+                                "to": {
+                                    "type": "array",
+                                    "description": "Destinations allowed for DNS egress, empty allows any destination",
+                                    "default": [],
+                                    "items": {}
+                                }
+                            }
+                        },
+                        "rules": {
+                            "type": "array",
+                            "description": "Additional egress rules in NetworkPolicyEgressRule format",
+                            "default": [],
+                            "items": {}
+                        }
+                    }
+                }
+            }
+        },
         "resources": {
             "type": "object",
             "description": "Kubernetes resources",

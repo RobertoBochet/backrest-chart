@@ -1,0 +1,155 @@
+---
+suite: NetworkPolicy test
+templates:
+  - templates/network-policies.yaml
+tests:
+
+  - it: NetworkPolicy should not be rendered by default
+    asserts:
+      - hasDocuments:
+          count: 0
+
+  - it: should render ingress-only policy when enabled
+    set:
+      networkPolicy:
+        enabled: true
+
+    asserts:
+      - isKind:
+          of: NetworkPolicy
+      - equal:
+          path: spec.policyTypes
+          value:
+            - Ingress
+      - equal:
+          path: spec.ingress
+          value:
+            - ports:
+                - port: http
+                  protocol: TCP
+      - notExists:
+          path: spec.egress
+
+  - it: should render provided ingress rules
+    set:
+      networkPolicy:
+        enabled: true
+        ingress:
+          rules:
+            - from:
+                - namespaceSelector:
+                    matchLabels:
+                      kubernetes.io/metadata.name: ingress-nginx
+
+    asserts:
+      - equal:
+          path: spec.ingress
+          value:
+            - from:
+                - namespaceSelector:
+                    matchLabels:
+                      kubernetes.io/metadata.name: ingress-nginx
+
+  - it: should render egress DNS rule when egress is enabled
+    set:
+      networkPolicy:
+        enabled: true
+        egress:
+          enabled: true
+
+    asserts:
+      - equal:
+          path: spec.policyTypes
+          value:
+            - Ingress
+            - Egress
+      - lengthEqual:
+          path: spec.egress
+          count: 1
+      - equal:
+          path: spec.egress[0].ports
+          value:
+            - protocol: UDP
+              port: 53
+            - protocol: TCP
+              port: 53
+      - notExists:
+          path: spec.egress[0].to
+
+  - it: should restrict DNS egress when dns.to is set
+    set:
+      networkPolicy:
+        enabled: true
+        egress:
+          enabled: true
+          dns:
+            to:
+              - namespaceSelector:
+                  matchLabels:
+                    kubernetes.io/metadata.name: kube-system
+
+    asserts:
+      - equal:
+          path: spec.egress[0].to
+          value:
+            - namespaceSelector:
+                matchLabels:
+                  kubernetes.io/metadata.name: kube-system
+
+  - it: should yield empty egress when dns is disabled and no rules are set
+    set:
+      networkPolicy:
+        enabled: true
+        egress:
+          enabled: true
+          dns:
+            enabled: false
+
+    asserts:
+      - equal:
+          path: spec.egress
+          value: []
+
+  - it: should fail when dns is enabled without ports
+    set:
+      networkPolicy:
+        enabled: true
+        egress:
+          enabled: true
+          dns:
+            enabled: true
+            ports: []
+
+    asserts:
+      - failedTemplate:
+          errorMessage: "networkPolicy.egress.dns.ports must not be empty when egress.dns.enabled is true"
+
+  - it: should fail when both ingress and egress are disabled
+    set:
+      networkPolicy:
+        enabled: true
+        ingress:
+          enabled: false
+        egress:
+          enabled: false
+
+    asserts:
+      - failedTemplate:
+          errorMessage: "networkPolicy: at least one of ingress.enabled or egress.enabled must be true"
+
+  - it: should render labels and annotations
+    set:
+      networkPolicy:
+        enabled: true
+        labels:
+          test: label
+        annotations:
+          test: annotation
+
+    asserts:
+      - equal:
+          path: metadata.labels.test
+          value: label
+      - equal:
+          path: metadata.annotations.test
+          value: annotation

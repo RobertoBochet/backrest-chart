@@ -104,6 +104,21 @@
 | `httpRoute.matches.timeouts.backendRequest` | Maximum time the Gateway waits for a response from the backend service.                  |              |
 | `httpRoute.filters`                         | Filters to apply on HTTP requests, such as header rewrites or request redirects          | `[]`         |
 
+### Network Policy
+
+| Name                               | Description                                                                                           | Value   |
+| ---------------------------------- | ----------------------------------------------------------------------------------------------------- | ------- |
+| `networkPolicy.enabled`            | Enable NetworkPolicy                                                                                  | `false` |
+| `networkPolicy.labels`             | Labels for the NetworkPolicy                                                                          | `{}`    |
+| `networkPolicy.annotations`        | Annotations for the NetworkPolicy                                                                     | `{}`    |
+| `networkPolicy.ingress.enabled`    | Enable ingress rules                                                                                  | `true`  |
+| `networkPolicy.ingress.rules`      | Ingress rules in NetworkPolicyIngressRule format (defaults to allowing TCP port http from any source) |         |
+| `networkPolicy.egress.enabled`     | Enable egress rules                                                                                   | `false` |
+| `networkPolicy.egress.dns.enabled` | Allow egress to the DNS ports                                                                         | `true`  |
+| `networkPolicy.egress.dns.to`      | Destinations allowed for DNS egress, empty allows any destination                                     | `[]`    |
+| `networkPolicy.egress.dns.ports`   | DNS ports to allow for egress (defaults to UDP/TCP 53)                                                |         |
+| `networkPolicy.egress.rules`       | Additional egress rules in NetworkPolicyEgressRule format                                             | `[]`    |
+
 ### deployment
 
 | Name                                 | Description                                                            | Value                                             |
